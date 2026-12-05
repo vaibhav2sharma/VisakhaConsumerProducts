@@ -1,224 +1,787 @@
+
 "use client";
-import React from 'react'
-import { useForm, ValidationError } from '@formspree/react';
-import Link from 'next/link';
-import { FaInstagram, FaWhatsapp } from 'react-icons/fa';
 
-
-
-
+import React from "react";
+import { useForm, ValidationError } from "@formspree/react";
+import Link from "next/link";
+import { FaInstagram, FaWhatsapp, FaPhoneAlt, FaEnvelope } from "react-icons/fa";
 
 const ContactForm = () => {
-    const [state, handleSubmit] = useForm("xdoqkwjq");
-    if (state.succeeded) {
-        return (
-            <div class="w-full md:w-1/3 mx-auto font-[my-font] bg-[#E8E8E8]">
-  <div class="flex p-5 rounded-lg shadow bg-white">
-	<div>
-	  <svg class="w-6 h-6 fill-current text-yellow-500" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"/><path d="M12 5.99L19.53 19H4.47L12 5.99M12 2L1 21h22L12 2zm1 14h-2v2h2v-2zm0-6h-2v4h2v-4z"/></svg>
-	</div>
-	<div class="ml-3">
-	  <h2 class="font-semibold text-gray-800">Message Sent.</h2>
-	  <p class="mt-2 text-sm text-gray-600 leading-relaxed">💌Thank You for Reaching Out to Visakha Consumer Products! 🌈We are thrilled to receive your message through our Contact Us button at Visakha Consumer Products! 🚀 Your interest and engagement mean the world to us.
+  const [state, handleSubmit] = useForm("xdoqkwjq");
 
-🙌 We appreciate you taking the time to connect with us. Your inquiry is important, and we're dedicated to providing you with the best possible assistance.
-
-Our team is already on the case, and we're committed to addressing your needs promptly. If you have any additional details to share or questions to ask, feel free to let us know. We're here to make your experience with Visakha Consumer Products exceptional! 💼
-
-Thank you once again for choosing us. Your support fuels our passion, and we look forward to serving you with excellence.
-
-Best regards
-Visakha Consumer Products 🌐 </p>
-            
-      <Link href="/" className=" inline-flex mt-10">
-                                        
-                                        <span className="h-12 flex items-center justify-center uppercase font-semibold px-8 border border-black hover:bg-black hover:text-white transition duration-500 ease-in-out">Continue Shopping..</span>
-                                        <span className="h-12 w-12 flex-shrink-0 flex items-center justify-center border border-l-0 border-black hover:bg-black hover:text-white transition duration-500 ease-in-out">
-                                            <svg className="h-3 w-3" aria-hidden="true" focusable="false" data-icon="chevron-right" role="img"  viewBox="0 0 256 512" class="svg-inline--fa fa-chevron-right fa-w-8 fa-9x"><path fill="currentColor" d="M24.707 38.101L4.908 57.899c-4.686 4.686-4.686 12.284 0 16.971L185.607 256 4.908 437.13c-4.686 4.686-4.686 12.284 0 16.971L24.707 473.9c4.686 4.686 12.284 4.686 16.971 0l209.414-209.414c4.686-4.686 4.686-12.284 0-16.971L41.678 38.101c-4.687-4.687-12.285-4.687-16.971 0z" /></svg>
-                                        </span>
-                                  
-    </Link>
-    
-    </div>
-    
-  </div>
-</div>
-        );
-    }
-  
-  
+  if (state.succeeded) {
     return (
-        <form onSubmit={handleSubmit}>
-            <div class="flex justify-center items-center w-screen  bg-white sm:w-[200px]h-[300px] font-[my-font]">
-	
-	<div class="container mx-auto my-4 px-4 lg:px-20">
-
-		<div class="w-full p-8 my-4 md:px-12 lg:w-9/12 lg:pl-20 lg:pr-40 mr-auto rounded-2xl shadow-2xl">
-			<div class="flex">
-				<h1 class="font-bold uppercase text-5xl">Send us a <br /> message</h1>
-			</div>
-			<div class="grid grid-cols-1 gap-5 md:grid-cols-2 mt-5">
-				<input class="w-full bg-gray-100 text-gray-900 mt-2 p-3 rounded-lg focus:outline-none focus:shadow-outline"
-            type="text" placeholder="First Name*" 
-            id='firstname'
-            name='firstname'
-            
-            />
-
-                <ValidationError 
-                        prefix="Firstname" 
-                        field="firstname"
-                        errors={state.errors}
-                    />
-				
-                
-                
-                <input class="w-full bg-gray-100 text-gray-900 mt-2 p-3 rounded-lg focus:outline-none focus:shadow-outline"
-            type="text" placeholder="Last Name*" 
-            id='lastname'
-            name='lastname'
-            
-            />
-
-                    <ValidationError 
-                        prefix="Lastname" 
-                        field="lastname"
-                        errors={state.errors}
-                    />
-
-
-
-				
-                
-                <input class="w-full bg-gray-100 text-gray-900 mt-2 p-3 rounded-lg focus:outline-none focus:shadow-outline"
-             placeholder="Email"
-             id="email"
-             type="email" 
-             name="email" 
-            
-            />
-
-                <ValidationError 
-                        prefix="Email" 
-                        field="email"
-                        errors={state.errors}
-                    />
-
-
-
-				
-                
-            <input class="w-full bg-gray-100 text-gray-900 mt-2 p-3 rounded-lg focus:outline-none focus:shadow-outline"
-            type="number" placeholder="Phone*" 
-            id="number"
-            
-            name="number"
-            
-            />
-
-                    <ValidationError 
-                        prefix="Number" 
-                        field="number"
-                        errors={state.errors}
-                    />
-
-
-
-
+      <section className="contact-section">
+        <div className="success-card">
+          <div className="success-icon">✓</div>
+          <span className="section-tag">MESSAGE RECEIVED</span>
+          <h1>Thank You!</h1>
+          <p className="success-subtitle">
+            Your message has been successfully sent to Visakha Consumer Products.
+          </p>
+          <p className="success-description">
+            We appreciate your interest in our products. Our team will review
+            your enquiry and get back to you as soon as possible.
+            Thank you for choosing Visakha!
+          </p>
+          <Link href="/" className="contact-button">
+            Back to Home <span>→</span>
+          </Link>
         </div>
-				<div class="my-4">
-					<textarea placeholder="Message*" class="w-full h-32 bg-gray-100 text-gray-900 mt-2 p-3 rounded-lg focus:outline-none focus:shadow-outline"
-                     id="message"
-                     name="message"
-                    
-                    ></textarea>
 
-                    <ValidationError 
-                            prefix="Message" 
-                            field="message"
-                            errors={state.errors}
-                        />
+        <style jsx>{styles}</style>
+      </section>
+    );
+  }
 
+  return (
+    <section className="contact-section">
+      <div className="background-glow glow-one" />
+      <div className="background-glow glow-two" />
 
+      <div className="contact-container">
+        {/* Heading */}
+        <div className="contact-heading">
+          <span className="section-tag">LET'S CONNECT</span>
+          <h1>
+            Get in <span>Touch.</span>
+          </h1>
+          <p>
+            Have a question, business enquiry, or want to know more about our
+            products? We'd love to hear from you.
+          </p>
+        </div>
 
-				</div>
-				<div class="my-2 w-1/2 lg:w-1/4">
-					<button class="uppercase text-sm font-bold tracking-wide bg-blue-900 text-gray-100 p-3 rounded-lg w-full 
-                      focus:outline-none focus:shadow-outline"
-                      type="submit" disabled={state.submitting}>
-            Send Message
-          </button>
-				</div>
-			</div>
-
-			<div
-				class="w-full lg:-mt-96 lg:w-2/6 px-8 py-12 ml-auto bg-blue-900 rounded-2xl">
-				<div class="flex flex-col text-white">
-					<h1 class="font-bold uppercase text-4xl my-4">Founder's Message</h1>
-					<p class="text-gray-400">
-          Dear Valued Customers,
-
-I am delighted to extend a warm welcome to you on behalf of Visakha Consumer Products. As the founder, it brings me great joy to share the journey of our brand with you. At Visakha, our vision has always been to redefine the way we approach home hygiene, and this passion has been the driving force behind our commitment to excellence.
-
-In founding Visakha Consumer Products, my goal was simple yet profound – to provide households with reliable, effective, and innovative disinfectant solutions. Our primary focus on machine liquids and detergents is a testament to our dedication to offering products that not only meet but exceed your expectations. Cleanliness is not just a choice; it's a way of life, and we believe in making that choice accessible to every home.
-
-Our collection is a carefully curated array of products designed to cater to the diverse cleaning needs of your home. Whether it's the powerful efficacy of our machine liquids or the refreshing touch of our detergents, each item in our range is a result of extensive research, testing, and a genuine desire to enhance the well-being of your family.
-
-Quality and assurance are non-negotiable principles at Visakha. We understand the trust you place in our brand, and we take this responsibility seriously. Rigorous quality control measures ensure that every product bearing the Visakha name is a symbol of reliability and efficacy.
-
-Our commitment extends beyond the products themselves. We are committed to your satisfaction, transparency in our processes, and continuous improvement. Visakha Consumer Products is not just a brand; it's a promise to be your partner in creating a healthier and happier home.
-
-Thank you for choosing Visakha Consumer Products. I look forward to serving you and being a part of your journey towards a cleaner and safer living space.
-<br />
-Warm regards,
-<br />
-
-
-Visakha Consumer Products
-					</p>
-
-					<div class="flex my-4 w-2/3 lg:w-1/2">
-						<div class="flex flex-col">
-							<i class="fas fa-map-marker-alt pt-2 pr-2" />
+        {/* Contact content */}
+        <div className="contact-grid">
+          {/* Contact form */}
+          <div className="form-card">
+            <div className="card-heading">
+              <span className="small-label">WE'RE HERE TO HELP</span>
+              <h2>Send us a message</h2>
+              <p>Fill in your details and we'll get back to you.</p>
             </div>
-            <div class="flex flex-col">
-              <h2 class="text-2xl"></h2>
-              <p class="text-gray-400"></p>
-            </div>
+
+            <form onSubmit={handleSubmit}>
+              <div className="input-grid">
+                <div className="form-group">
+                  <label htmlFor="firstname">First Name *</label>
+                  <input
+                    id="firstname"
+                    type="text"
+                    name="firstname"
+                    placeholder="Your first name"
+                    required
+                  />
+                  <ValidationError
+                    prefix="First name"
+                    field="firstname"
+                    errors={state.errors}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="lastname">Last Name *</label>
+                  <input
+                    id="lastname"
+                    type="text"
+                    name="lastname"
+                    placeholder="Your last name"
+                    required
+                  />
+                  <ValidationError
+                    prefix="Last name"
+                    field="lastname"
+                    errors={state.errors}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="email">Email Address *</label>
+                  <input
+                    id="email"
+                    type="email"
+                    name="email"
+                    placeholder="example@email.com"
+                    required
+                  />
+                  <ValidationError
+                    prefix="Email"
+                    field="email"
+                    errors={state.errors}
+                  />
+                </div>
+
+                <div className="form-group">
+                  <label htmlFor="number">Phone Number *</label>
+                  <input
+                    id="number"
+                    type="tel"
+                    name="number"
+                    placeholder="Your phone number"
+                    required
+                  />
+                  <ValidationError
+                    prefix="Phone"
+                    field="number"
+                    errors={state.errors}
+                  />
+                </div>
+              </div>
+
+              <div className="form-group message-group">
+                <label htmlFor="message">Your Message *</label>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Tell us how we can help you..."
+                  required
+                />
+                <ValidationError
+                  prefix="Message"
+                  field="message"
+                  errors={state.errors}
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="submit-button"
+                disabled={state.submitting}
+              >
+                {state.submitting ? "Sending..." : "Send Message"}
+                <span>→</span>
+              </button>
+
+              <p className="form-note">
+                Your information will only be used to respond to your enquiry.
+              </p>
+            </form>
           </div>
-          
-          <div class="flex my-4 w-2/3 lg:w-1/2">
-            <div class="flex flex-col">
-              <i class="fas fa-phone-alt pt-2 pr-2" />
+
+          {/* Founder's message */}
+          <div className="founder-card">
+            <div className="founder-top">
+              <span className="founder-tag">A NOTE FROM OUR FOUNDER</span>
+              <div className="founder-symbol">V</div>
+              <h2>Our Promise to You.</h2>
             </div>
-            <div class="flex flex-col">
-              <h2 class="text-2xl">Call Us</h2>
-              <p class="text-gray-400">Tel:9136531879</p>
-              
+
+            <div className="founder-message">
+              <p>Dear Valued Customers,</p>
+
+              <p>
+                I am delighted to extend a warm welcome to you on behalf of
+                Visakha Consumer Products. Our vision has always been to
+                redefine the way we approach home hygiene, and this passion
+                drives our commitment to quality and innovation.
+              </p>
+
+              <p>
+                Our goal is to provide households with reliable and effective
+                cleaning solutions. From machine liquids to detergents, our
+                products are developed with the diverse cleaning needs of
+                modern homes in mind.
+              </p>
+
+              <p>
+                Quality and customer satisfaction remain at the heart of
+                everything we do. We understand the trust you place in our
+                brand, and we continuously strive to improve our products and
+                services.
+              </p>
+
+              <p>
+                Visakha Consumer Products is more than a brand. It is our
+                commitment to being your partner in creating cleaner and
+                happier homes.
+              </p>
+
+              <p>Thank you for choosing Visakha Consumer Products.</p>
+
+              <p className="founder-signature">
+                Warm regards,
+                <br />
+                <strong>Visakha Consumer Products</strong>
+              </p>
             </div>
-          </div>
-          
-          <div class="flex my-4 w-2/3 lg:w-1/2">
-            
-            <a href="/" target="_blank" rel="noreferrer" class="rounded-full h-8 w-8 inline-block mx-1 text-center pt-1">
-              
-              <FaInstagram size={20} />
-            </a>
-            <a href={`https://wa.me/9136531879/`} target="_blank" rel="noreferrer" class="rounded-full h-8 w-8 inline-block mx-1 text-center pt-1">
-              
-              <FaWhatsapp size={20} />
-            </a>
+
+            <div className="founder-divider" />
+
+            {/* Contact details */}
+            <div className="contact-details">
+              <a href="tel:9136531879" className="detail-item">
+                <span className="detail-icon">
+                  <FaPhoneAlt />
+                </span>
+                <span>
+                  <small>CALL US</small>
+                  <strong>+91 91365 31879</strong>
+                </span>
+              </a>
+
+              <div className="detail-item">
+                <span className="detail-icon">
+                  <FaEnvelope />
+                </span>
+                <span>
+                  <small>CONTACT US</small>
+                  <strong>Send us your enquiry</strong>
+                </span>
+              </div>
+            </div>
+
+            <div className="social-section">
+              <span>CONNECT WITH US</span>
+              <div className="social-links">
+                <a
+                  href="/"
+                  aria-label="Instagram"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaInstagram />
+                </a>
+
+                <a
+                  href="https://wa.me/919136531879"
+                  aria-label="WhatsApp"
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <FaWhatsapp />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-    
-</div>
-</form>
-        
-        
-       
-  )
-}
 
-export default ContactForm
+      <style jsx>{styles}</style>
+    </section>
+  );
+};
+
+const styles = `
+  .contact-section {
+    position: relative;
+    overflow: hidden;
+    min-height: 100vh;
+    padding: 100px 24px;
+    background: #070b19;
+    color: #fff;
+    font-family: inherit;
+    isolation: isolate;
+  }
+
+  .background-glow {
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    filter: blur(120px);
+    opacity: 0.22;
+    z-index: -1;
+    pointer-events: none;
+    animation: floatGlow 9s ease-in-out infinite alternate;
+  }
+
+  .glow-one {
+    background: #6738ff;
+    top: 5%;
+    left: -180px;
+  }
+
+  .glow-two {
+    background: #00bcd4;
+    right: -180px;
+    bottom: 5%;
+    animation-delay: 2s;
+  }
+
+  .contact-container {
+    max-width: 1250px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  .contact-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 65px;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .section-tag,
+  .small-label,
+  .founder-tag {
+    display: inline-block;
+    color: #8c78ff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 18px;
+  }
+
+  .contact-heading h1 {
+    font-size: clamp(42px, 7vw, 76px);
+    line-height: 1.08;
+    font-weight: 800;
+    letter-spacing: -3px;
+    margin: 0;
+  }
+
+  .contact-heading h1 span {
+    background: linear-gradient(90deg, #8b5cf6, #22d3ee);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  .contact-heading p {
+    color: #a5adc2;
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 22px auto 0;
+    max-width: 580px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: stretch;
+  }
+
+  .form-card,
+  .founder-card {
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 24px;
+    padding: 38px;
+    background: rgba(18, 25, 48, 0.78);
+    backdrop-filter: blur(18px);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.2);
+    animation: fadeUp 0.9s ease both;
+    transition: border-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .form-card:hover,
+  .founder-card:hover {
+    border-color: rgba(139,92,246,0.4);
+  }
+
+  .founder-card {
+    animation-delay: 0.15s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .card-heading h2,
+  .founder-top h2 {
+    font-size: 30px;
+    font-weight: 750;
+    margin: 0 0 10px;
+    letter-spacing: -1px;
+  }
+
+  .card-heading p {
+    color: #9ca8c0;
+    font-size: 14px;
+    margin: 0 0 30px;
+  }
+
+  .input-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .form-group {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    color: #dce3f4;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(5,10,27,0.65);
+    border-radius: 11px;
+    color: #fff;
+    padding: 15px 16px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease,
+      background 0.3s ease;
+  }
+
+  .form-group input::placeholder,
+  .form-group textarea::placeholder {
+    color: #64708a;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    border-color: #8b5cf6;
+    background: rgba(18,25,48,0.95);
+    box-shadow: 0 0 0 4px rgba(139,92,246,0.13);
+  }
+
+  .form-group textarea {
+    height: 145px;
+    resize: vertical;
+  }
+
+  .form-group :global(.text-red-600) {
+    color: #fca5a5;
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
+  .submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    border: none;
+    border-radius: 11px;
+    padding: 16px 22px;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    cursor: pointer;
+    background: linear-gradient(100deg, #7044ed, #2563eb, #06b6d4);
+    background-size: 200% auto;
+    transition: background-position 0.4s ease, transform 0.3s ease,
+      box-shadow 0.3s ease;
+  }
+
+  .submit-button:hover:not(:disabled) {
+    background-position: right center;
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(59,130,246,0.25);
+  }
+
+  .submit-button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+  }
+
+  .submit-button span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+  }
+
+  .submit-button:hover span {
+    transform: translateX(5px);
+  }
+
+  .form-note {
+    color: #71809c;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 16px;
+  }
+
+  .founder-top {
+    position: relative;
+    margin-bottom: 22px;
+  }
+
+  .founder-top h2 {
+    font-size: 34px;
+    line-height: 1.2;
+    max-width: 280px;
+  }
+
+  .founder-symbol {
+    position: absolute;
+    top: 5px;
+    right: 0;
+    width: 58px;
+    height: 58px;
+    border-radius: 17px;
+    display: grid;
+    place-items: center;
+    font-size: 30px;
+    font-weight: 800;
+    background: linear-gradient(135deg, #7548ef, #06b6d4);
+    box-shadow: 0 10px 30px rgba(99,102,241,0.3);
+  }
+
+  .founder-message {
+    color: #aab5ca;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+
+  .founder-message p {
+    margin: 0 0 15px;
+  }
+
+  .founder-signature {
+    color: #dce3f4;
+    margin-top: 20px !important;
+  }
+
+  .founder-signature strong {
+    color: #a78bfa;
+  }
+
+  .founder-divider {
+    height: 1px;
+    background: rgba(255,255,255,0.1);
+    margin: 15px 0 25px;
+  }
+
+  .contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .detail-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .detail-icon {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #a78bfa;
+    background: rgba(139,92,246,0.13);
+    transition: background 0.3s ease, transform 0.3s ease;
+  }
+
+  .detail-item:hover .detail-icon {
+    background: rgba(139,92,246,0.25);
+    transform: scale(1.08);
+  }
+
+  .detail-item small {
+    display: block;
+    color: #7786a3;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+  }
+
+  .detail-item strong {
+    display: block;
+    color: #e5eaf5;
+    font-size: 14px;
+  }
+
+  .social-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: auto;
+    padding-top: 30px;
+  }
+
+  .social-section > span {
+    color: #7786a3;
+    font-size: 10px;
+    letter-spacing: 2px;
+  }
+
+  .social-links {
+    display: flex;
+    gap: 12px;
+  }
+
+  .social-links a {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 50%;
+    color: #c4b5fd;
+    text-decoration: none;
+    font-size: 17px;
+    transition: all 0.3s ease;
+  }
+
+  .social-links a:hover {
+    color: white;
+    background: linear-gradient(135deg, #7548ef, #0891b2);
+    border-color: transparent;
+    transform: translateY(-4px);
+  }
+
+  /* Success screen */
+
+  .success-card {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 55px 40px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 25px;
+    background: rgba(18,25,48,0.85);
+    box-shadow: 0 25px 80px rgba(0,0,0,0.25);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .success-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    color: white;
+    font-size: 38px;
+    background: linear-gradient(135deg, #7548ef, #06b6d4);
+    box-shadow: 0 0 35px rgba(6,182,212,0.25);
+  }
+
+  .success-card h1 {
+    font-size: 48px;
+    margin: 0 0 15px;
+    font-weight: 800;
+  }
+
+  .success-subtitle {
+    color: #dce3f4;
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  .success-description {
+    color: #9ca8c0;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 20px 0 30px;
+  }
+
+  .contact-button {
+    display: inline-flex;
+    gap: 20px;
+    align-items: center;
+    padding: 14px 25px;
+    color: white;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    background: linear-gradient(100deg, #7044ed, #0891b2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .contact-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 30px rgba(59,130,246,0.25);
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(35px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes floatGlow {
+    from {
+      transform: translate(0, 0) scale(1);
+    }
+    to {
+      transform: translate(35px, -30px) scale(1.15);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .founder-card {
+      animation-delay: 0s;
+    }
+  }
+
+  @media (max-width: 600px) {
+    .contact-section {
+      padding: 70px 16px;
+    }
+
+    .contact-heading {
+      margin-bottom: 40px;
+    }
+
+    .contact-heading h1 {
+      letter-spacing: -2px;
+    }
+
+    .form-card,
+    .founder-card {
+      padding: 25px 20px;
+      border-radius: 18px;
+    }
+
+    .input-grid {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+
+    .founder-top h2 {
+      font-size: 29px;
+    }
+
+    .founder-symbol {
+      width: 48px;
+      height: 48px;
+      font-size: 24px;
+    }
+
+    .success-card {
+      padding: 40px 22px;
+    }
+
+    .success-card h1 {
+      font-size: 38px;
+    }
+
+    .social-section {
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .contact-section *,
+    .contact-section *::before,
+    .contact-section *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+`;
+
+export default ContactForm;
